@@ -1,0 +1,29 @@
+version: "3"
+services:
+  # setup react
+  frontend:
+    build: ./simpson-2025-production
+    environment:
+      - REACT_APP_PORT=${REACT_APP_PORT}
+    expose:
+      - ${REACT_APP_PORT}
+    ports:
+      - ${REACT_APP_PORT}:${REACT_APP_PORT}
+    links:
+      - backend
+    volumes:
+      - ./frontend/src:/drive/domain/frontend/src
+      - ./frontend/public:/drive/domain/frontend/public
+    command: npm run dev
+
+
+  # setup rails
+  backend:
+    build: ./simpsons-backend
+    expose:
+      - ${SERVER_PORT}
+    ports:
+      - ${SERVER_PORT}:${SERVER_PORT}
+    volumes:
+      - ./backend/src:/drive/domain/backend/src
+    command: rails server -b 0.0.0.0 -p ${SERVER_PORT}
